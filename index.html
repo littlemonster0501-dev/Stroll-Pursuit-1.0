@@ -49,6 +49,39 @@ body{padding-bottom:env(safe-area-inset-bottom)}
  .mobile-controls{margin:4px auto}
  .control{height:48px}
 }
+
+/* STROLL PURSUIT 1.1 - LANDSCAPE MOBILE CONTROLS */
+@media (orientation: landscape) and (max-height: 600px) {
+  .mobile-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 4;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 12px;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .mobile-controls .steering,
+  .mobile-controls .pedals {
+    pointer-events: auto;
+    gap: 8px;
+  }
+
+  .mobile-controls .control {
+    width: clamp(64px, 9vw, 88px);
+    height: clamp(58px, 15vh, 76px);
+    margin: 0;
+    padding: 6px 4px;
+    font-size: clamp(11px, 1.8vw, 15px);
+    border-radius: 14px;
+    touch-action: none;
+  }
+}
 </style>
 </head>
 <body>
