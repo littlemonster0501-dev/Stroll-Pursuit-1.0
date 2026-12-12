@@ -1,4 +1,4 @@
-const CACHE_NAME = "stroll-pursuit-v1";
+const CACHE_NAME = "stroll-pursuit-v2";
 const APP_FILES = [
   "./",
   "./index.html",
