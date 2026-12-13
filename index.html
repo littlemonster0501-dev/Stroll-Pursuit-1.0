@@ -240,14 +240,39 @@ function endGame(){
  running=false;draw();
  document.getElementById("overlayBox").innerHTML=`<h2>RACE OVER</h2><p>The Stroll army caught you.</p><p>You survived <b>${elapsed.toFixed(1)} seconds</b>.</p><p>The stewards are all Strolls.</p><button id="againBtn">TRY AGAIN</button>`;
  document.getElementById("overlay").classList.remove("hidden");document.getElementById("againBtn").onclick=showMenu;
-}
+
 function showMenu(){
- running=false;cancelAnimationFrame(raf);
- document.getElementById("overlayBox").innerHTML=`<h2>STROLL PURSUIT</h2><p>20 Lance Strolls. One driver. No escape.</p><p>Choose your driver:</p><select id="driverSelect">${driverNames.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select><p><button id="startBtn">START THE GRAND PRIX</button></p><p class="small">Hold GAS to accelerate, steer around the circuit and survive.</p>
-<p class="small">To install: open in Chrome, tap ⋮, then "Install app" or "Add to Home screen".</p>`;
- select=document.getElementById("driverSelect");document.getElementById("startBtn").onclick=createRace;
- document.getElementById("overlay").classList.remove("hidden");
+  running=false;
+  cancelAnimationFrame(raf);
+
+  document.getElementById("overlayBox").innerHTML=`
+    <h2>STROLL PURSUIT</h2>
+    <p>20 Lance Strolls. One driver. No escape.</p>
+
+    <p>Choose your driver:</p>
+    <select id="driverSelect">
+      ${driverNames.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}
+    </select>
+
+    <p>Choose your circuit:</p>
+    <select id="trackSelect">
+      <option value="bahrain">Bahrain</option>
+      <option value="spa">Spa-Francorchamps</option>
+      <option value="monza">Monza</option>
+      <option value="silverstone">Silverstone</option>
+    </select>
+
+    <p><button id="startBtn">START THE GRAND PRIX</button></p>
+    <p class="small">Hold GAS to accelerate, steer around the circuit and survive.</p>
+    <p class="small">To install: open in Chrome, tap ⋮, then "Install app" or "Add to Home screen".</p>
+  `;
+
+  select=document.getElementById("driverSelect");
+  document.getElementById("startBtn").onclick=createRace;
+  document.getElementById("overlay").classList.remove("hidden");
 }
+
+<p class="small">To install: open in Chrome, tap ⋮, then "Install app" or "Add to
 function togglePause(){if(!running)return;paused=!paused;document.getElementById("pauseBtn").textContent=paused?"RESUME":"PAUSE";if(!paused){lastFrame=performance.now();raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}
 document.getElementById("startBtn").onclick=createRace;
 document.getElementById("pauseBtn").onclick=togglePause;
