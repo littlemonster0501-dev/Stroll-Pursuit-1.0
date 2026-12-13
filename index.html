@@ -170,7 +170,7 @@ let selectedTrack = tracks.bahrain;
 let track = selectedTrack.points;
 
 
-function drawTrack(){
+function ctx.fillText(selectedTrack.name,300,315);
  ctx.fillStyle="#b9a47d";ctx.fillRect(0,0,W,H);
  ctx.fillStyle="#a9936d";for(let i=0;i<90;i++)ctx.fillRect((i*137)%W,(i*83)%H,3,3);
  function path(){ctx.beginPath();ctx.moveTo(track[0][0],track[0][1]);for(let i=1;i<track.length;i++){let p=track[i],n=track[(i+1)%track.length];ctx.quadraticCurveTo(p[0],p[1],(p[0]+n[0])/2,(p[1]+n[1])/2)}ctx.closePath()}
