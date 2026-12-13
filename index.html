@@ -139,7 +139,29 @@ function populateDriverSelect(el){driverNames.forEach((name,i)=>{let o=document.
 populateDriverSelect(select);
 const keys={};
 let player=null,strolls=[],running=false,paused=false,elapsed=0,lastFrame=0,raf=0,invulnerable=0;
-const track=[[100,490],[95,390],[120,300],[190,245],[260,215],[320,160],[410,135],[515,145],[590,190],[650,250],[760,255],[810,310],[780,385],[710,420],[650,465],[570,500],[480,510],[400,470],[330,420],[260,435],[200,500],[150,530]];
+
+const tracks = {
+  bahrain: {
+    name: "BAHRAIN INTERNATIONAL CIRCUIT",
+    points: [[100,490],[95,390],[120,300],[190,245],[260,215],[320,160],[410,135],[515,145],[590,190],[650,250],[760,255],[810,310],[780,385],[710,420],[650,465],[570,500],[480,510],[400,470],[330,420],[260,435],[200,500],[150,530]]
+  },
+  spa: {
+    name: "CIRCUIT DE SPA-FRANCORCHAMPS",
+    points: [[100,490],[130,390],[180,300],[250,240],[350,210],[430,160],[550,120],[680,150],[760,230],[800,330],[740,410],[650,450],[550,420],[470,480],[350,500],[240,450],[160,520]]
+  },
+  monza: {
+    name: "AUTODROMO NAZIONALE MONZA",
+    points: [[120,150],[300,120],[520,120],[750,150],[790,250],[750,330],[650,350],[600,300],[520,320],[450,450],[350,490],[250,450],[180,350],[100,300]]
+  },
+  silverstone: {
+    name: "SILVERSTONE CIRCUIT",
+    points: [[100,250],[180,150],[320,120],[450,150],[550,110],[700,160],[790,260],[750,370],[650,430],[540,400],[450,490],[320,450],[220,390],[130,450]]
+  }
+};
+
+let selectedTrack = tracks.bahrain;
+let track = selectedTrack.points;
+
 
 function drawTrack(){
  ctx.fillStyle="#b9a47d";ctx.fillRect(0,0,W,H);
